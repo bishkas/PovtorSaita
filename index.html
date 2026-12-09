@@ -2,85 +2,78 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Сонглесс — плейлист</title>
+  <title>Сонглесс</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <p class="rights">Правообладателю</p>
+  <p class="owner">Правообладателю</p>
 
-  <main class="game">
-    <header class="header">
-      <div class="header-buttons">
-        <button class="round-button" type="button" aria-label="Назад">
-          <span class="arrow" aria-hidden="true"></span>
-        </button>
-        <button class="round-button" type="button" aria-label="Звук">♪</button>
+  <main class="box">
+    <header class="top">
+      <div class="tools">
+        <button class="circle back" type="button"></button>
+        <button class="circle" type="button">♪</button>
       </div>
 
-      <div class="title">
+      <div class="logo">
         <h1>СОНГЛЕСС</h1>
         <p>Плейлист</p>
       </div>
 
-      <div class="score">
+      <div class="points">
         <strong>0</strong>
         <p>Очки</p>
       </div>
     </header>
 
-    <section class="playlist" aria-label="Плейлист">
-      <div class="avatar" aria-hidden="true">▼</div>
+    <section class="list">
+      <div class="cover">▼</div>
 
-      <div class="playlist-name">
+      <div class="name">
         <h2>форс треки</h2>
         <p><span>Автор</span> lentaa69</p>
       </div>
 
-      <p class="track">Трек <strong>1</strong> <span>/</span> <strong>38</strong></p>
+      <p class="count">Трек <strong>1</strong> <span>/</span> <strong>38</strong></p>
 
-      <div class="rating">
-        <button type="button" aria-label="Нравится">+</button>
-        <button type="button" aria-label="Не нравится">−</button>
+      <div class="votes">
+        <button type="button">+</button>
+        <button type="button">−</button>
       </div>
     </section>
 
-    <section class="attempts" aria-label="Попытки">
-      <div class="attempt">Пропущено</div>
-      <div class="attempt active"></div>
-      <div class="attempt"></div>
-      <div class="attempt"></div>
-      <div class="attempt"></div>
-      <div class="attempt"></div>
+    <section class="tries" aria-label="Попытки">
+      <div>Пропущено</div>
+      <div class="current"></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
     </section>
 
-    <section class="player" aria-label="Плеер">
-      <p class="seconds">1с</p>
+    <section class="audio">
+      <p class="badge">1с</p>
 
-      <div class="progress" aria-hidden="true">
-        <span class="mark mark-1"></span>
-        <span class="mark mark-2"></span>
-        <span class="mark mark-3"></span>
-        <span class="mark mark-4"></span>
-        <span class="mark mark-5"></span>
+      <div class="bar">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
       </div>
 
-      <p class="time">0:00.0 <span>/</span> 0:01.0</p>
-
-      <button class="round-button play" type="button" aria-label="Воспроизвести">
-        <span class="triangle" aria-hidden="true"></span>
-      </button>
+      <p class="clock">0:00.0 <span>/</span> 0:01.0</p>
+      <button class="circle play" type="button" aria-label="Воспроизвести"></button>
     </section>
 
-    <div class="answer">
-      <div class="answer-field">
+    <div class="guess">
+      <div class="field">
         <input type="text"
-               aria-label="Название трека или исполнитель"
                placeholder="Название трека или исполнитель">
-        <button class="hint" type="button" aria-label="Подсказка">?</button>
+        <button class="help" type="button">?</button>
       </div>
 
-      <button class="skip" type="button">Пропустить</button>
+      <button class="pass" type="button">Пропустить</button>
     </div>
   </main>
 </body>
