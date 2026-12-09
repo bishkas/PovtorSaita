@@ -4,8 +4,7 @@
 
 body {
   margin: 0;
-  border-top: 1px solid #e0daed;
-  background-color: #0b0d12;
+  background: #0b0d12;
   color: #eef3fb;
   font-family: Arial, sans-serif;
 }
@@ -15,17 +14,10 @@ h1, h2, p {
 }
 
 button, input {
-  font: inherit;
+  font-family: Arial, sans-serif;
 }
 
-button {
-  cursor: pointer;
-}
-
-.rights {
-  position: absolute;
-  top: 18px;
-  right: 16px;
+.owner, .logo p, .points p {
   color: #aeb8c4;
   font-size: 10px;
   font-weight: bold;
@@ -33,15 +25,18 @@ button {
   text-transform: uppercase;
 }
 
-.game {
+.owner {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+}
+
+.box {
   width: 603px;
-  max-width: calc(100% - 32px);
   margin: 26px auto 22px;
 }
 
-/* Шапка */
-
-.header {
+.top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -49,216 +44,199 @@ button {
   border-bottom: 1px solid #252831;
 }
 
-.header-buttons, .score {
+.tools, .points {
   width: 96px;
 }
 
-.header-buttons {
+.tools {
   display: flex;
   gap: 12px;
 }
 
-.round-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.circle {
+  display: grid;
+  place-items: center;
   width: 42px;
   height: 42px;
   padding: 0;
   border: 1px solid #3b3e44;
   border-radius: 50%;
-  background-color: #20232a;
+  background: #20232a;
   color: #d3d6dc;
   font-size: 22px;
 }
 
-.arrow {
-  width: 10px;
-  height: 10px;
+.back::before {
+  content: "";
+  width: 8px;
+  height: 8px;
   margin-left: 4px;
-  border-left: 2px solid #d3d6dc;
-  border-bottom: 2px solid #d3d6dc;
+  border-left: 2px solid;
+  border-bottom: 2px solid;
   transform: rotate(45deg);
 }
 
-.title {
+.logo {
   text-align: center;
 }
 
-.title h1 {
+.logo h1 {
   padding: 0 5px;
   background: linear-gradient(to right, #c4ff00, #f8ffe9);
   background-clip: text;
   color: transparent;
-  font-family: "Arial Black", Arial, sans-serif;
-  font-size: 30px;
-  font-style: italic;
-  font-weight: 900;
-  line-height: 1;
+  font: italic 900 30px/1 "Arial Black", Arial, sans-serif;
   letter-spacing: -1px;
-  white-space: nowrap;
 }
 
-.title p, .score p {
+.logo p, .points p {
   margin-top: 3px;
-  color: #aeb8c4;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  text-transform: uppercase;
 }
 
-.title p {
+.logo p {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.title p::before,
-.title p::after {
+.logo p::before, .logo p::after {
   content: "";
   flex: 1;
   height: 1px;
-  background-color: #3b3e44;
+  background: #3b3e44;
 }
 
-.score {
+.points {
   text-align: right;
 }
 
-.score strong {
+.points strong {
   color: #c4ff00;
   font-size: 25px;
 }
 
-/* Плейлист и попытки */
-
-.playlist {
+.list {
   display: flex;
   align-items: center;
   gap: 11px;
   margin: 20px 0 21px;
 }
 
-.avatar {
+.cover {
   width: 34px;
   height: 34px;
-  flex-shrink: 0;
   border: 1px solid #454952;
   border-radius: 50%;
-  background-color: #20232a;
+  background: #20232a;
   color: #c4ff00;
   font-size: 24px;
   line-height: 32px;
   text-align: center;
 }
 
-.playlist-name {
+.name {
   margin-right: auto;
 }
 
-.playlist-name h2 {
+.name h2 {
   font-size: 15px;
 }
 
-.playlist-name p {
-  margin-top: 3px;
+.name p, .count {
   color: #aeb8c4;
   font-size: 10px;
   font-weight: bold;
   letter-spacing: 1px;
 }
 
-.playlist-name p span {
+.name p {
+  margin-top: 3px;
+}
+
+.name span, .count span {
   color: #767d86;
+}
+
+.name span, .count {
   text-transform: uppercase;
 }
 
-.track, .rating {
-  background-color: #20232a;
+.count, .votes {
   border-radius: 20px;
+  background: #20232a;
 }
 
-.track {
+.count {
   width: 120px;
   padding: 8px 0;
-  color: #aeb8c4;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1px;
   text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
 }
 
-.track strong {
+.count strong {
   color: #c4ff00;
 }
 
-.track strong:first-of-type {
+.count strong:first-of-type {
   margin-left: 6px;
 }
 
-.track span {
-  color: #767d86;
-}
-
-.rating {
+.votes {
   display: flex;
   align-items: center;
   height: 27px;
 }
 
-.rating button {
+.votes button, .help {
+  padding: 0;
+  background: transparent;
+}
+
+.votes button {
   width: 36px;
   height: 15px;
-  padding: 0;
   border: 0;
-  background: transparent;
   color: #aeb8c4;
   font-size: 17px;
   line-height: 15px;
 }
 
-.rating button + button {
+.votes button + button {
   border-left: 1px solid #3b3e44;
 }
 
-.attempt {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.tries {
+  display: grid;
+  gap: 8px;
+}
+
+.tries div {
+  display: grid;
+  place-items: center;
   height: 59px;
   border: 1px solid #20232a;
   border-radius: 25px;
-  background-color: #181b21;
+  background: #181b21;
   color: #aeb8c4;
   font-size: 13px;
-  font-weight: bold;
   font-style: italic;
+  font-weight: bold;
   letter-spacing: 1px;
 }
 
-.attempt + .attempt {
-  margin-top: 8px;
+.tries .current {
+  background: #282c33;
 }
 
-.attempt.active {
-  background-color: #282c33;
-}
-
-/* Плеер */
-
-.player {
+.audio {
   margin: 12px 8px 0;
 }
 
-.seconds {
+.badge {
   width: 34px;
   height: 34px;
   margin: 0 0 8px 22px;
   border-radius: 12px;
-  background-color: #c4ff00;
+  background: #c4ff00;
   color: #0b0d12;
   font-size: 12px;
   font-weight: bold;
@@ -266,39 +244,36 @@ button {
   text-align: center;
 }
 
-.progress {
+.bar {
   position: relative;
   height: 21px;
   border: 1px solid #3b3e44;
   border-radius: 12px;
-  background-color: #20232a;
+  background: #20232a;
 }
 
-.mark {
+.bar span {
   position: absolute;
   top: 2px;
   height: 15px;
   border-left: 1px solid #3b3e44;
 }
 
-.mark-1 { left: 3.5%; }
-.mark-2 { left: 6.8%; }
-.mark-3 { left: 13.4%; }
-.mark-4 { left: 26.7%; }
-.mark-5 { left: 53.3%; }
+.bar span:nth-child(1) { left: 3.5%; }
+.bar span:nth-child(2) { left: 6.8%; }
+.bar span:nth-child(3) { left: 13.4%; }
+.bar span:nth-child(4) { left: 26.7%; }
+.bar span:nth-child(5) { left: 53.3%; }
 
-.time {
+.clock {
   margin: 6px 4px 0 0;
   color: #c4ff00;
-  font-family: monospace;
-  font-size: 13px;
-  font-style: italic;
-  font-weight: bold;
+  font: italic bold 13px monospace;
   letter-spacing: 2px;
   text-align: right;
 }
 
-.time span {
+.clock span {
   color: #3b3e44;
 }
 
@@ -308,39 +283,36 @@ button {
   margin: 12px auto 0;
 }
 
-.triangle {
-  width: 0;
-  height: 0;
+.play::before {
+  content: "";
   margin-left: 5px;
   border-top: 13px solid transparent;
   border-bottom: 13px solid transparent;
   border-left: 22px solid #c4ff00;
 }
 
-/* Поле ответа */
-
-.answer {
+.guess {
   display: flex;
   gap: 12px;
   margin-top: 33px;
 }
 
-.answer-field, .skip {
+.field, .pass {
   height: 57px;
   border: 1px solid #3b3e44;
   border-radius: 25px;
-  background-color: #20232a;
+  background: #20232a;
 }
 
-.answer-field {
+.field {
   display: flex;
   align-items: center;
   flex: 1;
-  min-width: 0;
+  gap: 8px;
   padding: 0 20px;
 }
 
-.answer-field input {
+.field input {
   flex: 1;
   min-width: 0;
   padding: 0;
@@ -351,84 +323,26 @@ button {
   font-weight: bold;
 }
 
-.answer-field input::placeholder {
+.field input::placeholder {
   color: #858e99;
 }
 
-.hint {
-  flex-shrink: 0;
+.help {
   width: 17px;
   height: 17px;
-  margin-left: 8px;
-  padding: 0;
   border: 2px solid #858e99;
   border-radius: 50%;
-  background: transparent;
   color: #858e99;
   font-size: 11px;
   font-weight: bold;
   line-height: 13px;
 }
 
-.skip {
+.pass {
   width: 155px;
   color: #aeb8c4;
   font-size: 11px;
   font-weight: bold;
   letter-spacing: 1px;
   text-transform: uppercase;
-}
-
-@media (max-width: 850px) {
-  .rights {
-    display: none;
-  }
-}
-
-@media (max-width: 480px) {
-  .game {
-    max-width: calc(100% - 24px);
-  }
-
-  .header-buttons, .score {
-    width: 70px;
-  }
-
-  .header-buttons {
-    gap: 6px;
-  }
-
-  .header-buttons .round-button {
-    width: 32px;
-    height: 32px;
-  }
-
-  .title h1 {
-    font-size: 22px;
-  }
-
-  .playlist {
-    gap: 6px;
-  }
-
-  .track {
-    width: auto;
-    padding: 8px;
-  }
-
-  .rating button {
-    width: 22px;
-  }
-
-  .answer-field {
-    padding: 0 12px;
-  }
-
-  .answer-field input {
-    font-size: 12px;
-  }
-
-  .skip {
-    width: 105px;
-  }
 }
